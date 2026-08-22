@@ -813,12 +813,1083 @@ input {
     padding: 10px 14px;
     font-size: 12px;
   }
-
   .bio-ai-panel {
     right: 15px;
     bottom: 75px;
     width: calc(100vw - 30px);
     height: 70vh;
     max-height: 500px;
+  }
+}
+/* PRODUK */
+.products-page {
+  margin-top: 36px;
+}
+.products-hero {
+  padding: 65px 7%;
+  text-align: center;
+  border: 1px solid #d4e4d8;
+  border-radius: 38px;
+  background: linear-gradient(135deg, #ffffff, #edf6ef);
+}
+.products-hero h1 {
+  max-width: 850px;
+  margin: 10px auto 20px;
+  color: #123f29;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
+}
+.products-hero p:last-child {
+  max-width: 750px;
+  margin: 0 auto;
+  color: #55705e;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.product-category-section {
+  margin-top: 55px;
+}
+.category-heading {
+  margin-bottom: 22px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+.category-label {
+  margin-bottom: 5px;
+  color: #168044;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+.category-heading h2 {
+  color: #123f29;
+  font-size: 29px;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.product-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d7e5dc;
+  border-radius: 24px;
+  background: #ffffff;
+  transition: 0.2s ease;
+}
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(18, 63, 41, 0.08);
+}
+.product-image {
+  min-height: 210px;
+}
+.placeholder-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf6ef;
+  font-size: 64px;
+}
+.product-content {
+  padding: 22px;
+}
+.stock-badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.stock-badge.available {
+  background: #e3f4e8;
+  color: #176b3a;
+}
+.stock-badge.coming-soon {
+  background: #f1f1f1;
+  color: #777777;
+}
+.product-content h3 {
+  margin-bottom: 10px;
+  color: #123f29;
+  font-size: 20px;
+}
+.product-content > p {
+  min-height: 72px;
+  color: #55705e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.product-meta {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #718078;
+  font-size: 11px;
+}
+.product-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.product-detail-btn,
+.product-cart-btn,
+.product-buy-btn {
+  padding: 9px 12px;
+  border-radius: 18px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.product-detail-btn {
+  border: 1px solid #c9ddce;
+  color: #176b3a;
+}
+.product-cart-btn {
+  background: #e5f2e8;
+  color: #176b3a;
+}
+.product-buy-btn {
+  background: #176b3a;
+  color: #ffffff;
+}
+.product-detail-btn:hover,
+.product-cart-btn:hover,
+.product-buy-btn:hover {
+  opacity: 0.85;
+}
+.external-product-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #176b3a;
+  font-size: 12px;
+  font-weight: 600;
+}
+.coming-soon-card {
+  opacity: 0.78;
+}
+@media (max-width: 1000px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .products-page {
+    margin-top: 24px;
+  }
+  .products-hero {
+    padding: 45px 20px;
+    border-radius: 25px;
+  }
+  .products-hero h1 {
+    font-size: 32px;
+  }
+  .products-hero p:last-child {
+    font-size: 14px;
+  }
+  .product-category-section {
+    margin-top: 40px;
+  }
+  .category-heading h2 {
+    font-size: 24px;
+  }
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  .product-image {
+    min-height: 180px;
+  }
+  .product-meta {
+    flex-direction: column;
+  }
+}
+/* KATEGORI PRODUK */
+.category-page-grid {
+  margin: 45px 0 70px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.category-main-card {
+  width: min(100%, 460px);
+  flex: 0 1 460px;
+}
+.category-main-card:hover {
+  transform: translateY(-4px);
+  border-color: #a9cbb4;
+  box-shadow: 0 10px 28px rgba(18, 63, 41, 0.08);
+}
+.category-main-icon {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: #eaf4ec;
+  font-size: 38px;
+}
+.category-main-card h2 {
+  margin-bottom: 8px;
+  color: #123f29;
+  font-size: 23px;
+}
+.category-main-card p {
+  margin-bottom: 14px;
+  color: #55705e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.category-main-card span {
+  color: #176b3a;
+  font-size: 13px;
+  font-weight: 700;
+}
+.category-products-page {
+  margin: 36px 0 70px;
+}
+.back-link {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #176b3a;
+  font-size: 13px;
+  font-weight: 600;
+}
+.category-products-header {
+  margin-bottom: 35px;
+}
+.category-products-header h1 {
+  margin: 6px 0 10px;
+  color: #123f29;
+  font-size: 42px;
+}
+.category-products-header p:last-child {
+  max-width: 700px;
+  color: #55705e;
+  line-height: 1.7;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.product-card-link {
+  overflow: hidden;
+  display: block;
+  border: 1px solid #d7e5dc;
+  border-radius: 24px;
+  background: #ffffff;
+  transition: 0.2s ease;
+}
+.product-card-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(18, 63, 41, 0.08);
+}
+.product-card-image {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf6ef;
+  font-size: 58px;
+}
+.product-card-body {
+  padding: 20px;
+}
+.product-card-body h3 {
+  margin-bottom: 8px;
+  color: #123f29;
+  font-size: 19px;
+}
+.product-card-body p {
+  margin-bottom: 12px;
+  color: #55705e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.product-card-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 15px;
+  background: #e3f4e8;
+  color: #176b3a;
+  font-size: 11px;
+  font-weight: 700;
+}
+.product-card-status.soon {
+  background: #eeeeee;
+  color: #777777;
+}
+@media (max-width: 900px) {
+  .category-page-grid,
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .category-page-grid,
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  .category-main-card {
+    min-height: auto;
+    padding: 22px;
+  }
+  .category-main-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 30px;
+  }
+  .category-products-header h1 {
+    font-size: 32px;
+  }
+}
+/* =========================
+   PENYEMPURNAAN HALAMAN PRODUK
+========================= */
+
+.products-page,
+.category-products-page {
+  padding-bottom: 70px;
+  background:
+    radial-gradient(circle at top left, rgba(62, 142, 88, 0.08), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(151, 196, 160, 0.10), transparent 28%),
+    linear-gradient(180deg, #f8fcf8 0%, #eef7f0 100%);
+  border-radius: 0 0 34px 34px;
+}
+
+.products-hero,
+.category-products-header {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.95), rgba(235,247,238,0.96)),
+    linear-gradient(120deg, #ffffff, #eef8f0);
+  border: 1px solid #cfe2d4;
+  box-shadow: 0 12px 32px rgba(18, 63, 41, 0.05);
+}
+
+.products-hero::after,
+.category-products-header::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -70px;
+  top: -80px;
+  border-radius: 50%;
+  background: rgba(23, 107, 58, 0.07);
+}
+
+/* CARD KATEGORI */
+
+.category-page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 460px));
+  justify-content: center;
+  gap: 24px;
+}
+
+.category-main-card {
+  min-height: 220px;
+  position: relative;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 10px 28px rgba(18, 63, 41, 0.08);
+}
+
+.category-main-card::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  right: -35px;
+  bottom: -45px;
+  border-radius: 50%;
+  opacity: 0.22;
+}
+
+/* Energi & Biomassa */
+.category-main-card[href*="energi"] {
+  background: linear-gradient(135deg, #fff8e8, #f7ead1);
+}
+.category-main-card[href*="energi"] .category-main-icon {
+  background: #ffe6b5;
+}
+.category-main-card[href*="energi"]::after {
+  background: #e8a447;
+}
+/* Produk Konsumsi */
+.category-main-card[href*="konsumsi"] {
+  background: linear-gradient(135deg, #fff7f0, #fce8dc);
+}
+.category-main-card[href*="konsumsi"] .category-main-icon {
+  background: #ffd9c5;
+}
+.category-main-card[href*="konsumsi"]::after {
+  background: #e9966b;
+}
+/* Pakan & Tanaman */
+.category-main-card[href*="pakan"] {
+  background: linear-gradient(135deg, #eef8e9, #dff0d8);
+}
+.category-main-card[href*="pakan"] .category-main-icon {
+  background: #d4ebc9;
+}
+.category-main-card[href*="pakan"]::after {
+  background: #72a95b;
+}
+/* Pupuk & Media */
+.category-main-card[href*="pupuk"] {
+  background: linear-gradient(135deg, #eef7f0, #d8ebdf);
+}
+.category-main-card[href*="pupuk"] .category-main-icon {
+  background: #cfe5d5;
+}
+.category-main-card[href*="pupuk"]::after {
+  background: #4e8f62;
+}
+/* Produk Lainnya */
+.category-main-card[href*="lainnya"] {
+  background: linear-gradient(135deg, #f2f1fb, #e6e3f7);
+}
+.category-main-card[href*="lainnya"] .category-main-icon {
+  background: #ddd8f3;
+}
+.category-main-card[href*="lainnya"]::after {
+  background: #756bb1;
+}
+.category-main-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(18, 63, 41, 0.12);
+}
+/* =========================
+   CARD PRODUK
+========================= */
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.product-card-link {
+  width: min(100%, 330px);
+  flex: 0 1 330px;
+}
+.product-card-link:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 32px rgba(18, 63, 41, 0.12);
+}
+.product-card-image {
+  min-height: 200px;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.55), transparent 55%),
+    linear-gradient(135deg, #e9f5ec, #dceee1);
+}
+.product-card-body {
+  padding: 22px;
+}
+.product-card-body h3 {
+  font-size: 20px;
+}
+.product-card-body p {
+  min-height: 62px;
+}
+/* Aksen warna produk per kategori */
+/* Energi */
+body:has(#category-title) .product-card-link[href*="bio-charcoal"] {
+  background: linear-gradient(180deg, #fff8eb, #fdf0d9);
+}
+body:has(#category-title) .product-card-link[href*="bio-charcoal"] .product-card-image {
+  background: linear-gradient(135deg, #f9dfae, #f6c878);
+}
+/* Konsumsi */
+.product-card-link[href*="telur"],
+.product-card-link[href*="bebek"],
+.product-card-link[href*="ayam-kampung"],
+.product-card-link[href*="sayuran"] {
+  background: linear-gradient(180deg, #fff9f4, #fcebe0);
+}
+/* Pakan & Tanaman */
+.product-card-link[href*="azolla"],
+.product-card-link[href*="dedak"],
+.product-card-link[href*="bama"] {
+  background: linear-gradient(180deg, #f3faef, #e4f1de);
+}
+/* Pupuk & Media */
+.product-card-link[href*="poc"],
+.product-card-link[href*="kohe"],
+.product-card-link[href*="sekam"] {
+  background: linear-gradient(180deg, #f1f8f3, #deece2);
+}
+/* Lainnya */
+.product-card-link[href*="tawas"] {
+  background: linear-gradient(180deg, #f7f5fb, #eae6f4);
+}
+/* =========================
+   DETAIL PRODUK NANTI
+========================= */
+.product-detail-page {
+  margin-top: 36px;
+  padding: 45px;
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at top right, rgba(23,107,58,0.07), transparent 30%),
+    linear-gradient(135deg, #f8fcf8, #edf6ef);
+  border: 1px solid #d4e4d8;
+}
+.product-detail-card {
+  padding: 35px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 30px rgba(18,63,41,0.07);
+}
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 700px) {
+  .category-page-grid,
+  .products-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .category-main-card,
+  .product-card-link {
+    width: 100%;
+  }
+  .products-page,
+  .category-products-page {
+    border-radius: 0;
+  }
+}
+/* Bibit & Telur Tetas */
+.category-main-card[href*="bibit"] {
+  background: linear-gradient(135deg, #fff9e9, #f5edcd);
+}
+.category-main-card[href*="bibit"] .category-main-icon {
+  background: #f1dfaa;
+}
+.category-main-card[href*="bibit"]::after {
+  background: #c9a64c;
+}
+/* ========================================
+   SPACING & LAYOUT PRODUK / KATEGORI
+======================================== */
+
+/* Area halaman produk */
+.products-page,
+.category-products-page {
+  padding: 55px clamp(28px, 6vw, 100px) 90px;
+}
+
+/* Header halaman produk */
+.products-hero,
+.category-products-header {
+  max-width: 1250px;
+  margin: 0 auto 50px;
+  padding: 45px 55px;
+  border-radius: 28px;
+}
+
+/* Tombol kembali */
+.back-link {
+  display: block;
+  max-width: 1250px;
+  margin: 0 auto 28px;
+}
+
+/* Judul */
+.products-hero h1,
+.category-products-header h1 {
+  margin: 10px 0 18px;
+  line-height: 1.2;
+}
+
+/* Deskripsi */
+.products-hero > p:last-child,
+.category-products-header > p:last-child {
+  max-width: 850px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   CARD KATEGORI
+======================================== */
+
+.category-page-grid {
+  max-width: 1250px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.category-main-card {
+  box-sizing: border-box;
+  flex: 0 1 calc(50% - 15px);
+  max-width: 600px;
+  min-height: 270px;
+
+  padding: 38px 40px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+
+  border-radius: 28px;
+}
+
+/* Icon */
+.category-main-icon {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 24px;
+  font-size: 38px;
+}
+
+/* Isi card */
+.category-main-card > div:last-child {
+  padding-top: 4px;
+}
+
+/* Judul card */
+.category-main-card h2 {
+  margin: 0 0 14px;
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+/* Deskripsi */
+.category-main-card p {
+  margin: 0 0 22px;
+  line-height: 1.75;
+}
+
+/* Lihat produk */
+.category-main-card span {
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* ========================================
+   CARD PRODUK
+======================================== */
+.products-grid {
+  max-width: 1250px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  gap: 30px;
+}
+.product-card-link {
+  box-sizing: border-box;
+
+  flex: 0 1 350px;
+  max-width: 350px;
+
+  border-radius: 26px;
+  overflow: hidden;
+}
+/* Area gambar */
+.product-card-image {
+  min-height: 215px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Isi produk */
+.product-card-body {
+  padding: 28px 28px 32px;
+}
+.product-card-body h3 {
+  margin: 12px 0 10px;
+  font-size: 21px;
+  line-height: 1.35;
+}
+.product-card-body p {
+  margin: 0 0 18px;
+  line-height: 1.7;
+}
+/* ========================================
+   TABLET
+======================================== */
+@media (max-width: 900px) {
+  .products-page,
+  .category-products-page {
+    padding: 40px 28px 70px;
+  }
+  .products-hero,
+  .category-products-header {
+    padding: 36px;
+  }
+  .category-main-card {
+    flex: 0 1 100%;
+    max-width: 650px;
+  }
+}
+/* ========================================
+   MOBILE
+======================================== */
+@media (max-width: 600px) {
+  .products-page,
+  .category-products-page {
+    padding: 30px 18px 60px;
+  }
+  .products-hero,
+  .category-products-header {
+    padding: 28px 22px;
+    border-radius: 22px;
+    margin-bottom: 32px;
+  }
+  .category-products-header h1,
+  .products-hero h1 {
+    font-size: 30px;
+  }
+  .category-page-grid,
+  .products-grid {
+    gap: 20px;
+  }
+  .category-main-card {
+    padding: 26px 22px;
+    min-height: auto;
+    gap: 18px;
+  }
+  .category-main-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 19px;
+    font-size: 30px;
+  }
+  .category-main-card h2 {
+    font-size: 20px;
+  }
+  .product-card-link {
+    flex: 0 1 100%;
+    max-width: 420px;
+  }
+  .product-card-body {
+    padding: 24px;
+  }
+}
+/* DETAIL PRODUK */
+.product-detail-page {
+  margin-top: 36px;
+  padding: 50px clamp(28px, 6vw, 90px) 80px;
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at top right, rgba(23, 107, 58, 0.08), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(88, 144, 96, 0.08), transparent 25%),
+    linear-gradient(135deg, #f8fcf8, #edf6ef);
+}
+.product-detail-layout {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) 1.1fr;
+  gap: 45px;
+  align-items: stretch;
+}
+.product-detail-visual,
+.product-detail-info {
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 12px 32px rgba(18, 63, 41, 0.07);
+}
+.product-detail-visual {
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.6), transparent 50%),
+    linear-gradient(135deg, #e6f2e9, #d8eadf);
+}
+.detail-product-icon {
+  font-size: clamp(90px, 11vw, 150px);
+}
+.product-detail-info {
+  padding: 42px;
+}
+.detail-category {
+  margin-bottom: 10px;
+  color: #188047;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.product-detail-info h1 {
+  margin-bottom: 18px;
+  color: #123f29;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
+}
+.detail-badges {
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.detail-status,
+.detail-sold,
+.detail-rating {
+  padding: 6px 11px;
+  border-radius: 18px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.detail-status {
+  background: #e2f4e7;
+  color: #176b3a;
+}
+.detail-status.soon {
+  background: #eeeeee;
+  color: #777777;
+}
+.detail-sold,
+.detail-rating {
+  background: #f1f6f2;
+  color: #55705e;
+}
+.detail-description {
+  margin-bottom: 26px;
+  color: #55705e;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.detail-price-box {
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #edf6ef;
+}
+.detail-price-box p {
+  margin-bottom: 4px;
+  color: #66806d;
+  font-size: 12px;
+}
+.detail-price-box strong {
+  color: #176b3a;
+  font-size: 24px;
+}
+.detail-stock {
+  margin-bottom: 26px;
+  display: flex;
+  gap: 8px;
+  color: #55705e;
+  font-size: 14px;
+}
+.detail-stock strong {
+  color: #176b3a;
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-whatsapp {
+  background: #25d366;
+  color: #ffffff;
+}
+.detail-external-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: #176b3a;
+  font-size: 13px;
+  font-weight: 700;
+}
+.product-detail-content {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.detail-content-card {
+  padding: 30px;
+  border: 1px solid #d7e5dc;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+}
+.detail-content-card h2 {
+  margin-bottom: 14px;
+  color: #123f29;
+  font-size: 23px;
+}
+.detail-content-card p {
+  color: #55705e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+@media (max-width: 900px) {
+  .product-detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .product-detail-visual {
+    min-height: 350px;
+  }
+}
+@media (max-width: 650px) {
+  .product-detail-page {
+    padding: 30px 18px 55px;
+    border-radius: 0;
+  }
+  .product-detail-info {
+    padding: 26px;
+  }
+  .product-detail-info h1 {
+    font-size: 34px;
+  }
+  .product-detail-content {
+    grid-template-columns: 1fr;
+  }
+  .detail-actions {
+    flex-direction: column;
+  }
+  .detail-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+/* MINAT PRODUK AKAN HADIR */
+.product-interest-section {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+}
+.interest-box,
+.interest-comments {
+  padding: 30px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid #d7e5dc;
+}
+.interest-label {
+  margin-bottom: 8px;
+  color: #168044;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+.interest-box h2,
+.interest-comments h2 {
+  margin-bottom: 10px;
+  color: #123f29;
+  font-size: 23px;
+}
+.interest-description,
+.comments-subtitle {
+  margin-bottom: 22px;
+  color: #55705e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.interest-counter {
+  margin-bottom: 20px;
+  padding: 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-radius: 18px;
+  background: #edf6ef;
+}
+.interest-counter strong {
+  color: #176b3a;
+  font-size: 32px;
+}
+.interest-counter span {
+  color: #55705e;
+  font-size: 13px;
+}
+.interest-button {
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 24px;
+  background: #176b3a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.interest-button:hover {
+  background: #12572f;
+}
+.interest-button.voted {
+  background: #e3f2e7;
+  color: #176b3a;
+  cursor: default;
+}
+.interest-message {
+  margin-top: 12px;
+  min-height: 20px;
+  color: #55705e;
+  font-size: 12px;
+}
+.interest-comment-form {
+  margin-top: 18px;
+}
+.interest-comment-form textarea {
+  width: 100%;
+  min-height: 110px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  resize: vertical;
+  border: 1px solid #c9ddce;
+  border-radius: 18px;
+  outline: none;
+  background: #f9fcfa;
+  color: #173b25;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+}
+.interest-comment-form textarea:focus {
+  border-color: #176b3a;
+}
+.interest-comments-list {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.interest-comment {
+  padding: 15px 17px;
+  border-radius: 17px;
+  background: #edf6ef;
+}
+.interest-comment p {
+  margin-bottom: 6px;
+  color: #365844;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.interest-comment span {
+  color: #7a8e80;
+  font-size: 10px;
+}
+@media (max-width: 750px) {
+  .product-interest-section {
+    grid-template-columns: 1fr;
   }
 }
