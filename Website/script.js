@@ -618,199 +618,432 @@ const productDetails = {
     externalLink: ""
   }
 };
+/* =========================
+   DETAIL PRODUK
+========================= */
+
 const detailName = document.getElementById("detail-product-name");
 
 if (detailName) {
+
   const params = new URLSearchParams(window.location.search);
   const productId = params.get("id");
-  const product = productDetails[productId];
+
+  /*
+    Cari detail utama.
+    Kalau belum tersedia di productDetails,
+    ambil data dasar dari productData.
+  */
+
+  let product = productDetails[productId];
 
   if (!product) {
-    detailName.textContent = "Produk Tidak Ditemukan";
 
-    document.getElementById("detail-product-description").textContent =
-      "Informasi produk yang Anda cari belum tersedia.";
-  } else {
-    document.title = `${product.name} - Biocycle Nusantara`;
+    for (const categoryKey in productData) {
 
-    document.getElementById("detail-product-name").textContent =
-      product.name;
+      const foundProduct = productData[categoryKey].products.find(
+        function (item) {
+          return item.id === productId;
+        }
+      );
 
-    document.getElementById("detail-product-category").textContent =
-      product.category;
+      if (foundProduct) {
 
-    document.getElementById("detail-product-icon").textContent =
-      product.icon;
+        product = {
+          ...foundProduct,
 
-    document.getElementById("detail-product-status").textContent =
-      product.status;
+          category: productData[categoryKey].title,
 
-    if (product.status === "Akan Hadir") {
-      document
-        .getElementById("detail-product-status")
-        .classList.add("soon");
-    }
+          sold: "0 terjual",
 
-    document.getElementById("detail-product-sold").textContent =
-      product.sold;
+          rating: "⭐ Belum ada ulasan",
 
-    document.getElementById("detail-product-rating").textContent =
-      product.rating;
+          price:
+            foundProduct.status === "Akan Hadir"
+              ? "Belum tersedia"
+              : "Harga belum tersedia",
 
-    document.getElementById("detail-product-description").textContent =
-      product.description;
+          stock:
+            foundProduct.status === "Akan Hadir"
+              ? "Segera Hadir"
+              : "Tersedia",
 
-    document.getElementById("detail-product-price").textContent =
-      product.price;
+          information:
+            foundProduct.description,
 
-    document.getElementById("detail-product-stock").textContent =
-      product.stock;
+          benefits:
+            foundProduct.status === "Akan Hadir"
+              ? "Produk ini sedang dipersiapkan oleh Biocycle Nusantara. Informasi lebih lengkap akan diperbarui ketika produk mendekati waktu peluncuran."
+              : "Informasi penggunaan dan manfaat produk akan diperbarui secara berkala.",
 
-    document.getElementById("detail-product-information").textContent =
-      product.information;
+          externalLink: ""
+        };
 
-    document.getElementById("detail-product-benefits").textContent =
-      product.benefits;
-
-    const whatsapp = document.getElementById("detail-whatsapp");
-
-    const message = encodeURIComponent(
-      `Halo Biocycle Nusantara, saya ingin berkonsultasi mengenai produk ${product.name}.`
-    );
-
-    whatsapp.href =
-      `https://wa.me/6285787119446?text=${message}`;
-
-    const externalLink = document.getElementById(
-      "detail-external-link"
-    );
-
-    if (product.externalLink) {
-      externalLink.href = product.externalLink;
-      externalLink.style.display = "inline-block";
-
-      if (productId === "bio-charcoal") {
-        externalLink.textContent =
-          "Lihat Website Bio Charcoal ↗";
+        break;
       }
     }
   }
-}
-const interestSection = document.getElementById("product-interest-section");
 
-if (
-  interestSection &&
-  typeof product !== "undefined" &&
-  product &&
-  product.status === "Akan Hadir"
-) {
-  interestSection.style.display = "grid";
 
-  const interestButton = document.getElementById("interest-button");
-  const interestCount = document.getElementById("interest-count");
-  const interestMessage = document.getElementById("interest-message");
+  /* PRODUK TIDAK DITEMUKAN */
 
-  const commentForm = document.getElementById("interest-comment-form");
-  const commentInput = document.getElementById("interest-comment-input");
-  const commentsList = document.getElementById("interest-comments-list");
+  if (!product) {
 
-  const voteKey = `biocycle_interest_${productId}`;
-  const countKey = `biocycle_interest_count_${productId}`;
-  const commentsKey = `biocycle_comments_${productId}`;
+    detailName.textContent = "Produk Tidak Ditemukan";
 
-  let count = parseInt(localStorage.getItem(countKey)) || 0;
+    document.getElementById(
+      "detail-product-description"
+    ).textContent =
+      "Informasi produk yang Anda cari belum tersedia.";
 
-  interestCount.textContent = count;
+    const cartButton =
+      document.getElementById("detail-cart-button");
 
-  const alreadyVoted = localStorage.getItem(voteKey) === "true";
+    const buyButton =
+      document.getElementById("detail-buy-button");
 
-  if (alreadyVoted) {
-    interestButton.textContent = "✓ Kamu Menantikan Produk Ini";
-    interestButton.classList.add("voted");
-    interestButton.disabled = true;
+    const whatsapp =
+      document.getElementById("detail-whatsapp");
 
-    interestMessage.textContent =
-      "Terima kasih. Minat kamu sudah tercatat.";
+    if (cartButton) {
+      cartButton.style.display = "none";
+    }
+
+    if (buyButton) {
+      buyButton.style.display = "none";
+    }
+
+    if (whatsapp) {
+      whatsapp.style.display = "none";
+    }
+
+  } else {
+
+    /* =========================
+       ISI DETAIL PRODUK
+    ========================= */
+
+    document.title =
+      `${product.name} - Biocycle Nusantara`;
+
+    document.getElementById(
+      "detail-product-name"
+    ).textContent = product.name;
+
+    document.getElementById(
+      "detail-product-category"
+    ).textContent = product.category;
+
+    document.getElementById(
+      "detail-product-icon"
+    ).textContent = product.icon;
+
+    document.getElementById(
+      "detail-product-status"
+    ).textContent = product.status;
+
+    document.getElementById(
+      "detail-product-sold"
+    ).textContent = product.sold;
+
+    document.getElementById(
+      "detail-product-rating"
+    ).textContent = product.rating;
+
+    document.getElementById(
+      "detail-product-description"
+    ).textContent = product.description;
+
+    document.getElementById(
+      "detail-product-price"
+    ).textContent = product.price;
+
+    document.getElementById(
+      "detail-product-stock"
+    ).textContent = product.stock;
+
+    document.getElementById(
+      "detail-product-information"
+    ).textContent = product.information;
+
+    document.getElementById(
+      "detail-product-benefits"
+    ).textContent = product.benefits;
+
+
+    /* =========================
+       WHATSAPP
+    ========================= */
+
+    const whatsapp =
+      document.getElementById("detail-whatsapp");
+
+    let whatsappText;
+
+    if (product.status === "Akan Hadir") {
+
+      whatsappText =
+        `Halo Biocycle Nusantara, saya tertarik dengan ${product.name}. ` +
+        `Boleh diinformasikan kapan produk ini akan tersedia?`;
+
+    } else {
+
+      whatsappText =
+        `Halo Biocycle Nusantara, saya ingin berkonsultasi mengenai produk ${product.name}.`;
+
+    }
+
+    whatsapp.href =
+      `https://wa.me/6285787119446?text=${encodeURIComponent(
+        whatsappText
+      )}`;
+
+
+    /* =========================
+       WEBSITE PRODUK
+    ========================= */
+
+    const externalLink =
+      document.getElementById("detail-external-link");
+
+    if (product.externalLink) {
+
+      externalLink.href = product.externalLink;
+
+      externalLink.style.display = "inline-block";
+
+      if (productId === "bio-charcoal") {
+
+        externalLink.textContent =
+          "Lihat Website Bio Charcoal ↗";
+
+      }
+    }
+
+
+    /* =========================
+       STATUS AKAN HADIR
+    ========================= */
+
+    if (product.status === "Akan Hadir") {
+
+      const statusElement =
+        document.getElementById("detail-product-status");
+
+      statusElement.classList.add("soon");
+
+
+      /* Hilangkan tombol pembelian */
+
+      const cartButton =
+        document.getElementById("detail-cart-button");
+
+      const buyButton =
+        document.getElementById("detail-buy-button");
+
+      if (cartButton) {
+        cartButton.style.display = "none";
+      }
+
+      if (buyButton) {
+        buyButton.style.display = "none";
+      }
+
+
+      /* =========================
+         MINAT PRODUK
+      ========================= */
+
+      const interestSection =
+        document.getElementById(
+          "product-interest-section"
+        );
+
+      if (interestSection) {
+
+        interestSection.style.display = "grid";
+
+        const interestButton =
+          document.getElementById(
+            "interest-button"
+          );
+
+        const interestCount =
+          document.getElementById(
+            "interest-count"
+          );
+
+        const interestMessage =
+          document.getElementById(
+            "interest-message"
+          );
+
+        const commentForm =
+          document.getElementById(
+            "interest-comment-form"
+          );
+
+        const commentInput =
+          document.getElementById(
+            "interest-comment-input"
+          );
+
+        const commentsList =
+          document.getElementById(
+            "interest-comments-list"
+          );
+
+
+        /* Storage per produk */
+
+        const voteKey =
+          `biocycle_interest_${productId}`;
+
+        const countKey =
+          `biocycle_interest_count_${productId}`;
+
+        const commentsKey =
+          `biocycle_comments_${productId}`;
+
+
+        let count =
+          parseInt(
+            localStorage.getItem(countKey)
+          ) || 0;
+
+        interestCount.textContent = count;
+
+
+        /* Sudah pernah vote */
+
+        const alreadyVoted =
+          localStorage.getItem(voteKey) === "true";
+
+        if (alreadyVoted) {
+
+          interestButton.textContent =
+            "✓ Kamu Menantikan Produk Ini";
+
+          interestButton.classList.add(
+            "voted"
+          );
+
+          interestButton.disabled = true;
+
+          interestMessage.textContent =
+            "Terima kasih. Minat kamu sudah tercatat.";
+        }
+
+
+        /* Klik tombol minat */
+
+        interestButton.addEventListener(
+          "click",
+          function () {
+
+            if (
+              localStorage.getItem(voteKey) ===
+              "true"
+            ) {
+              return;
+            }
+
+            count += 1;
+
+            localStorage.setItem(
+              voteKey,
+              "true"
+            );
+
+            localStorage.setItem(
+              countKey,
+              count.toString()
+            );
+
+            interestCount.textContent = count;
+
+            interestButton.textContent =
+              "✓ Kamu Menantikan Produk Ini";
+
+            interestButton.classList.add(
+              "voted"
+            );
+
+            interestButton.disabled = true;
+
+            interestMessage.textContent =
+              "Terima kasih! Dukungan kamu sudah tercatat.";
+          }
+        );
+        /* =========================
+           KOMENTAR
+        ========================= */
+        function renderInterestComments() {
+          const comments =
+            JSON.parse(
+              localStorage.getItem(commentsKey)
+            ) || [];
+          if (comments.length === 0) {
+            commentsList.innerHTML = `
+              <div class="interest-comment">
+                <p>
+                  Belum ada komentar.
+                  Jadilah yang pertama menyampaikan minat.
+                </p>
+              </div>
+            `;
+            return;
+          }
+          commentsList.innerHTML =
+            comments
+              .slice()
+              .reverse()
+              .map(function (comment) {
+                return `
+                  <div class="interest-comment">
+                    <p>
+                      ${escapeHTML(comment.text)}
+                    </p>
+                    <span>
+                      ${comment.date}
+                    </span>
+                  </div>
+                `;
+              })
+              .join("");
+        }
+        commentForm.addEventListener(
+          "submit",
+          function (event) {
+            event.preventDefault();
+            const text =
+              commentInput.value.trim();
+            if (!text) {
+              return;
+            }
+            const comments =
+              JSON.parse(
+                localStorage.getItem(commentsKey)
+              ) || [];
+            comments.push({
+              text: text,
+              date:
+                new Date().toLocaleDateString(
+                  "id-ID"
+                )
+            });
+            localStorage.setItem(
+              commentsKey,
+              JSON.stringify(comments)
+            );
+            commentInput.value = "";
+            renderInterestComments();
+          }
+        );
+        renderInterestComments();
+      }
+    }
   }
-
-  interestButton.addEventListener("click", function () {
-    if (localStorage.getItem(voteKey) === "true") {
-      return;
-    }
-
-    count += 1;
-
-    localStorage.setItem(voteKey, "true");
-    localStorage.setItem(countKey, count.toString());
-
-    interestCount.textContent = count;
-
-    interestButton.textContent =
-      "✓ Kamu Menantikan Produk Ini";
-
-    interestButton.classList.add("voted");
-    interestButton.disabled = true;
-
-    interestMessage.textContent =
-      "Terima kasih! Dukungan kamu sudah tercatat.";
-  });
-
-  function renderInterestComments() {
-    const comments =
-      JSON.parse(localStorage.getItem(commentsKey)) || [];
-
-    if (comments.length === 0) {
-      commentsList.innerHTML = `
-        <div class="interest-comment">
-          <p>Belum ada komentar. Jadilah yang pertama menyampaikan minat.</p>
-        </div>
-      `;
-
-      return;
-    }
-
-    commentsList.innerHTML = comments
-      .slice()
-      .reverse()
-      .map(function (comment) {
-        return `
-          <div class="interest-comment">
-            <p>${escapeHTML(comment.text)}</p>
-            <span>${comment.date}</span>
-          </div>
-        `;
-      })
-      .join("");
-  }
-
-  commentForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const text = commentInput.value.trim();
-
-    if (!text) {
-      return;
-    }
-
-    const comments =
-      JSON.parse(localStorage.getItem(commentsKey)) || [];
-
-    comments.push({
-      text: text,
-      date: new Date().toLocaleDateString("id-ID")
-    });
-
-    localStorage.setItem(
-      commentsKey,
-      JSON.stringify(comments)
-    );
-
-    commentInput.value = "";
-
-    renderInterestComments();
-  });
-
-  renderInterestComments();
 }
 function escapeHTML(text) {
   const div = document.createElement("div");
