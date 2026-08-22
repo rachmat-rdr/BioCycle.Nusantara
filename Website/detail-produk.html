@@ -38,168 +38,231 @@
 
     <main class="product-detail-page">
 
-      <a href="javascript:history.back()" class="back-link">
-        ← Kembali
+  <a href="javascript:history.back()" class="back-link">
+    ← Kembali ke Kategori
+  </a>
+
+  <section class="product-detail-layout">
+
+    <div class="product-detail-visual">
+      <div id="detail-product-icon" class="detail-product-icon">
+        🌱
+      </div>
+    </div>
+
+    <div class="product-detail-info">
+
+      <p id="detail-product-category" class="detail-category">
+        Kategori
+      </p>
+
+      <h1 id="detail-product-name">
+        Nama Produk
+      </h1>
+
+      <div class="detail-badges">
+        <span id="detail-product-status" class="detail-status">
+          Tersedia
+        </span>
+
+        <span id="detail-product-sold" class="detail-sold">
+          0 terjual
+        </span>
+
+        <span id="detail-product-rating" class="detail-rating">
+          ⭐ Belum ada ulasan
+        </span>
+      </div>
+
+      <p id="detail-product-description" class="detail-description">
+        Deskripsi produk.
+      </p>
+
+      <div class="detail-price-box">
+        <p>Harga</p>
+        <strong id="detail-product-price">
+          Harga belum tersedia
+        </strong>
+      </div>
+
+      <div class="detail-stock">
+        <span>Stok:</span>
+        <strong id="detail-product-stock">
+          Tersedia
+        </strong>
+      </div>
+
+      <div class="detail-actions">
+
+        <a
+          href="keranjang.html"
+          id="detail-cart-button"
+          class="btn btn-secondary"
+        >
+          + Tambah ke Keranjang
+        </a>
+
+        <a
+          href="checkout.html"
+          id="detail-buy-button"
+          class="btn btn-primary"
+        >
+          Beli Sekarang
+        </a>
+
+        <a
+          id="detail-whatsapp"
+          href="https://wa.me/6285787119446"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-whatsapp"
+        >
+          Konsultasi WhatsApp
+        </a>
+
+      </div>
+
+      <a
+        id="detail-external-link"
+        href="#"
+        target="_blank"
+        rel="noopener"
+        class="detail-external-link"
+        style="display:none;"
+      >
+        Lihat Website Produk ↗
       </a>
 
-      <section class="product-detail-layout">
-
-        <div class="product-detail-left">
-
-  <div class="product-detail-visual">
-    <div id="detail-product-icon" class="detail-product-icon">
-      🌱
-    </div>
-  </div>
-
-  <article class="detail-content-card">
-    <h2>Informasi Produk</h2>
-
-    <p id="detail-product-information">
-      Informasi produk akan ditampilkan di sini.
-    </p>
-  </article>
-
-  <article class="detail-content-card">
-    <h2>Penggunaan & Manfaat</h2>
-
-    <p id="detail-product-benefits">
-      Informasi penggunaan dan manfaat akan ditampilkan di sini.
-    </p>
-  </article>
-
-</div>
-
-        <div class="product-detail-info">
-
-          <p id="detail-product-category" class="detail-category">
-            Kategori
-          </p>
-
-          <h1 id="detail-product-name">
-            Nama Produk
-          </h1>
-
-          <div class="detail-badges">
-            <span id="detail-product-status" class="detail-status">
-              Tersedia
-            </span>
-
-            <span id="detail-product-sold" class="detail-sold">
-              0 terjual
-            </span>
-
-            <span id="detail-product-rating" class="detail-rating">
-              ⭐ Belum ada ulasan
-            </span>
-          </div>
-
-          <p id="detail-product-description" class="detail-description">
-            Deskripsi produk.
-          </p>
-
-          <div class="detail-price-box">
-            <p>Harga</p>
-            <strong id="detail-product-price">
-              Harga belum tersedia
-            </strong>
-          </div>
-
-          <div class="detail-stock">
-            <span>Stok:</span>
-            <strong id="detail-product-stock">
-              Tersedia
-            </strong>
-          </div>
-
-          <div class="detail-actions">
-            <a href="keranjang.html" class="btn btn-secondary">
-              + Tambah ke Keranjang
-            </a>
-
-            <a href="checkout.html" class="btn btn-primary">
-              Beli Sekarang
-            </a>
-
-            <a
-              id="detail-whatsapp"
-              href="https://wa.me/6285787119446"
-              target="_blank"
-              rel="noopener"
-              class="btn btn-whatsapp"
-            >
-              Konsultasi WhatsApp
-            </a>
-          </div>
-<section id="product-interest-section" class="product-interest-section" style="display: none;">
-
-  <div class="interest-box">
-    <p class="interest-label">MINAT PELANGGAN</p>
-
-    <h2>
-      Apakah kamu menantikan produk ini?
-    </h2>
-
-    <p class="interest-description">
-      Dukungan kamu membantu Biocycle Nusantara mengetahui
-      produk mana yang paling dinantikan pelanggan.
-    </p>
-
-    <div class="interest-counter">
-      <strong id="interest-count">0</strong>
-      <span>orang menantikan produk ini</span>
     </div>
 
-    <button id="interest-button" class="interest-button">
-      💚 Saya Menantikan Produk Ini
-    </button>
+  </section>
 
-    <p id="interest-message" class="interest-message"></p>
-  </div>
 
-  <div class="interest-comments">
+  <section class="product-detail-content">
 
-    <h2>Komentar Calon Pelanggan</h2>
+    <article class="detail-content-card">
+      <div class="detail-card-icon">📄</div>
 
-    <p class="comments-subtitle">
-      Sampaikan alasan mengapa kamu ingin produk ini segera hadir.
-    </p>
+      <div>
+        <h2>Informasi Produk</h2>
 
-    <form id="interest-comment-form" class="interest-comment-form">
+        <p id="detail-product-information">
+          Informasi produk akan ditampilkan di sini.
+        </p>
+      </div>
+    </article>
 
-      <textarea
-        id="interest-comment-input"
-        placeholder="Contoh: Semoga produk ini cepat tersedia..."
-        maxlength="300"
-        required
-      ></textarea>
 
-      <button type="submit" class="btn btn-primary">
-        Kirim Komentar
-      </button>
+    <article class="detail-content-card">
+      <div class="detail-card-icon">🌿</div>
 
-    </form>
+      <div>
+        <h2>Penggunaan & Manfaat</h2>
 
-    <div id="interest-comments-list" class="interest-comments-list"></div>
+        <p id="detail-product-benefits">
+          Informasi penggunaan dan manfaat akan ditampilkan di sini.
+        </p>
+      </div>
+    </article>
 
-  </div>
+  </section>
 
-</section>
-          <a
-            id="detail-external-link"
-            href="#"
-            target="_blank"
-            rel="noopener"
-            class="detail-external-link"
-            style="display: none;"
-          >
-            Lihat Website Produk ↗
-          </a>
 
+  <section
+    id="product-interest-section"
+    class="product-interest-section"
+    style="display:none;"
+  >
+
+    <article class="interest-box">
+
+      <div class="detail-card-icon">
+        ♡
+      </div>
+
+      <div class="interest-content">
+
+        <h2>
+          Apakah kamu menantikan produk ini?
+        </h2>
+
+        <p class="interest-description">
+          Dukungan kamu membantu Biocycle Nusantara mengetahui
+          produk mana yang paling dinantikan pelanggan.
+        </p>
+
+        <div class="interest-counter">
+          <strong id="interest-count">0</strong>
+          <span>orang menantikan produk ini</span>
         </div>
-      </section>
-      
-    </main>
+
+        <button
+          id="interest-button"
+          class="interest-button"
+        >
+          💚 Saya Menantikan Produk Ini
+        </button>
+
+        <p
+          id="interest-message"
+          class="interest-message"
+        ></p>
+
+      </div>
+
+    </article>
+
+
+    <article class="interest-comments">
+
+      <div class="detail-card-icon">
+        💬
+      </div>
+
+      <div class="comments-content">
+
+        <h2>
+          Komentar Calon Pelanggan
+        </h2>
+
+        <p class="comments-subtitle">
+          Sampaikan alasan mengapa kamu ingin produk ini segera hadir.
+        </p>
+
+        <form
+          id="interest-comment-form"
+          class="interest-comment-form"
+        >
+
+          <textarea
+            id="interest-comment-input"
+            placeholder="Contoh: Semoga produk ini cepat tersedia..."
+            maxlength="300"
+            required
+          ></textarea>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+          >
+            Kirim Komentar
+          </button>
+
+        </form>
+
+        <div
+          id="interest-comments-list"
+          class="interest-comments-list"
+        ></div>
+
+      </div>
+
+    </article>
+
+  </section>
+
+</main>
+</section>
 
     <footer class="site-footer">
       <div class="footer-grid">
