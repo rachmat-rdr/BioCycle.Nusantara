@@ -1050,4 +1050,65 @@ function escapeHTML(text) {
   div.textContent = text;
   return div.innerHTML;
 }
+const impactDetailTitle =
+  document.getElementById("impact-detail-title");
+
+if (impactDetailTitle) {
+
+  const params =
+    new URLSearchParams(window.location.search);
+
+  const impactKey =
+    params.get("dampak");
+
+
+  const impactData = {
+
+    limbah: {
+      title: "Pengurangan Limbah",
+      icon: "♻️",
+      description:
+        "Kami sedang mempersiapkan informasi lebih lengkap mengenai upaya Biocycle Nusantara dalam memanfaatkan hasil samping dan limbah menjadi sumber daya yang memiliki nilai guna."
+    },
+
+    masyarakat: {
+      title: "Pemberdayaan Masyarakat",
+      icon: "🤝",
+      description:
+        "Kami sedang mempersiapkan informasi mengenai keterlibatan masyarakat, peluang ekonomi, dan pengembangan potensi lokal melalui aktivitas Biocycle Nusantara."
+    },
+
+    pangan: {
+      title: "Ketahanan Pangan",
+      icon: "🌾",
+      description:
+        "Kami sedang mempersiapkan informasi lebih lengkap mengenai kontribusi sistem pertanian dan peternakan Biocycle Nusantara dalam mendukung ketersediaan pangan."
+    }
+
+  };
+
+
+  const impact =
+    impactData[impactKey];
+
+
+  if (impact) {
+
+    document.title =
+      `${impact.title} - Biocycle Nusantara`;
+
+    impactDetailTitle.textContent =
+      impact.title;
+
+    document.getElementById(
+      "impact-detail-icon"
+    ).textContent = impact.icon;
+
+    document.getElementById(
+      "impact-detail-description"
+    ).textContent = impact.description;
+
+  }
+
+}
 });
