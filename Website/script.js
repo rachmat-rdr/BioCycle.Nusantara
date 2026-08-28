@@ -223,7 +223,8 @@ const productData = {
     products: [
       {
         id: "bio-charcoal",
-        name: "Bio Charcoal",
+        name: "Arang Briket",
+        harga: 10000, 
         icon: "🔥",
         description:
           "Briket biomassa sebagai alternatif bahan bakar untuk kebutuhan rumah tangga dan usaha kuliner.",
@@ -240,6 +241,7 @@ const productData = {
       {
         id: "telur-puyuh",
         name: "Telur Puyuh",
+        harga: 500,
         icon: "🥚",
         description: "Telur puyuh segar untuk kebutuhan rumah tangga dan usaha.",
         status: "Tersedia"
@@ -247,6 +249,7 @@ const productData = {
       {
         id: "telur-ayam-kampung",
         name: "Telur Ayam Kampung",
+        harga: 2500,
         icon: "🥚",
         description: "Produk telur ayam kampung yang sedang dipersiapkan.",
         status: "Akan Hadir"
@@ -254,6 +257,7 @@ const productData = {
       {
         id: "bebek-konsumsi",
         name: "Bebek Konsumsi",
+        harga: 45000,
         icon: "🦆",
         description: "Produk bebek konsumsi dari peternakan Biocycle Nusantara.",
         status: "Akan Hadir"
@@ -261,6 +265,7 @@ const productData = {
       {
         id: "ayam-kampung",
         name: "Ayam Kampung Konsumsi",
+        harga: 50000,
         icon: "🐔",
         description: "Produk ayam kampung konsumsi yang sedang dikembangkan.",
         status: "Akan Hadir"
@@ -268,6 +273,7 @@ const productData = {
       {
         id: "sayuran",
         name: "Sayuran",
+        harga: null,
         icon: "🥬",
         description: "Produk sayuran dari sistem pertanian Biocycle Nusantara.",
         status: "Akan Hadir"
@@ -283,6 +289,7 @@ const productData = {
       {
         id: "azolla",
         name: "Azolla pinnata",
+        harga: 30000,
         icon: "🌿",
         description:
           "Azolla segar untuk kebutuhan pakan dan budidaya.",
@@ -291,6 +298,7 @@ const productData = {
       {
         id: "dedak",
         name: "Dedak / Katul",
+        harga: 8000,
         icon: "🌾",
         description:
           "Bahan pakan pendukung untuk kebutuhan ternak.",
@@ -299,6 +307,7 @@ const productData = {
       {
         id: "bama",
         name: "Bama Ayam Pedaging",
+        harga: 13000,
         icon: "🐔",
         description:
           "Pakan untuk mendukung kebutuhan ayam pedaging.",
@@ -315,6 +324,7 @@ const productData = {
       {
         id: "poc",
         name: "Pupuk Organik Cair",
+        harga: 12000,
         icon: "💧",
         description:
           "Pupuk organik cair yang sedang dikembangkan.",
@@ -323,6 +333,7 @@ const productData = {
       {
         id: "kohe-puyuh",
         name: "Pupuk Kandang / Kohe Puyuh",
+        harga: 5000,
         icon: "🌱",
         description:
           "Pemanfaatan kotoran puyuh untuk kebutuhan pertanian.",
@@ -331,6 +342,7 @@ const productData = {
       {
         id: "sekam-mentah",
         name: "Sekam Mentah",
+        harga: 4000,
         icon: "🌾",
         description:
           "Sekam mentah untuk kebutuhan pertanian dan peternakan.",
@@ -339,6 +351,7 @@ const productData = {
       {
         id: "sekam-bakar",
         name: "Sekam Bakar",
+        harga: 12000,
         icon: "🔥",
         description:
           "Sekam bakar sebagai media pendukung budidaya tanaman.",
@@ -357,6 +370,7 @@ const productData = {
     {
       id: "telur-fertil-puyuh",
       name: "Telur Fertil Puyuh",
+      harga: 950,
       icon: "🥚",
       description:
         "Telur puyuh fertil yang dipersiapkan untuk kebutuhan penetasan dan pembibitan.",
@@ -365,6 +379,7 @@ const productData = {
     {
       id: "telur-fertil-ayam",
       name: "Telur Fertil Ayam",
+      harga: 6500,
       icon: "🥚",
       description:
         "Telur ayam fertil untuk kebutuhan penetasan dan pengembangan ternak.",
@@ -373,6 +388,7 @@ const productData = {
     {
       id: "telur-fertil-bebek",
       name: "Telur Fertil Bebek",
+      harga: 9000,
       icon: "🥚",
       description:
         "Telur bebek fertil yang dapat digunakan untuk kebutuhan penetasan.",
@@ -381,6 +397,7 @@ const productData = {
     {
       id: "doc-puyuh",
       name: "DOC Puyuh",
+      harga: 4000,
       icon: "🐣",
       description:
         "Anakan puyuh untuk kebutuhan pembesaran dan pengembangan peternakan.",
@@ -389,6 +406,7 @@ const productData = {
     {
       id: "doc-ayam",
       name: "DOC Ayam",
+      harga: 9000,
       icon: "🐥",
       description:
         "Anakan ayam untuk kebutuhan pemeliharaan dan pengembangan usaha ternak.",
@@ -397,6 +415,7 @@ const productData = {
     {
       id: "doc-bebek",
       name: "DOC Bebek",
+      harga: 12000,
       icon: "🦆",
       description:
         "Anakan bebek untuk kebutuhan pembesaran dan pengembangan peternakan.",
@@ -413,6 +432,7 @@ const productData = {
       {
         id: "tawas-spray",
         name: "Tawas Spray Deodorant",
+        harga: 10000,
         icon: "🧴",
         description:
           "Deodorant spray berbasis tawas untuk kebutuhan sehari-hari.",
@@ -475,7 +495,7 @@ if (categoryGrid) {
 }
 const productDetails = {
   "bio-charcoal": {
-    name: "Bio Charcoal",
+    name: "Arang Briket",
     category: "Energi & Biomassa",
     icon: "🔥",
     status: "Tersedia",
@@ -486,7 +506,7 @@ const productDetails = {
     description:
       "Briket biomassa sebagai bahan bakar alternatif untuk kebutuhan rumah tangga dan usaha kuliner.",
     information:
-      "Bio Charcoal dikembangkan melalui pemanfaatan bahan biomassa menjadi briket yang memiliki nilai guna sebagai bahan bakar alternatif. Produk ini diarahkan untuk kebutuhan kuliner, rumah tangga, maupun penggunaan lainnya sesuai kebutuhan.",
+      "Arang Briket Bio Charcoal dikembangkan melalui pemanfaatan bahan biomassa menjadi briket yang memiliki nilai guna sebagai bahan bakar alternatif. Produk ini diarahkan untuk kebutuhan kuliner, rumah tangga, maupun penggunaan lainnya sesuai kebutuhan.",
     benefits:
       "Dapat digunakan sebagai bahan bakar untuk aktivitas memasak dan usaha kuliner yang membutuhkan sumber panas. Penggunaan dan penyimpanan sebaiknya dilakukan di tempat kering.",
     externalLink: "https://biocharcial-website.vercel.app/"
@@ -1109,6 +1129,29 @@ if (impactDetailTitle) {
     ).textContent = impact.description;
 
   }
+
+}
+const contactForm =
+  document.getElementById("contact-form");
+
+if (contactForm) {
+
+  contactForm.addEventListener(
+    "submit",
+    function (event) {
+
+      event.preventDefault();
+
+      const status =
+        document.getElementById(
+          "contact-form-status"
+        );
+
+      status.textContent =
+        "Terima kasih. Fitur pengiriman pesan sedang dipersiapkan. Untuk saat ini silakan hubungi kami melalui WhatsApp.";
+
+    }
+  );
 
 }
 });

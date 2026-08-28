@@ -879,6 +879,7 @@ button {
   width: 100%;
   max-width: 1250px;
   margin: 18px auto 0;
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
@@ -1653,6 +1654,7 @@ button {
 
 .impact-card {
   width: 100%;
+  cursor: pointer;
   min-width: 0;
   min-height: 360px;
 
@@ -1798,133 +1800,6 @@ button {
 
   font-size: 14px;
   line-height: 1.8;
-}
-/* ========================================
-   CIRCULAR SYSTEM
-======================================== */
-
-.circular-system {
-  position: relative;
-
-  width: 520px;
-  height: 520px;
-
-  margin: 20px auto;
-}
-
-/* CARD */
-
-.cycle-node {
-  position: absolute;
-
-  width: 150px;
-  height: 120px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  text-align: center;
-
-  background: #f2f8f3;
-
-  border: 1px solid #cfe1d4;
-  border-radius: 24px;
-
-  box-shadow: 0 8px 20px rgba(18, 63, 41, 0.06);
-
-  z-index: 2;
-}
-
-.cycle-node span {
-  font-size: 34px;
-  margin-bottom: 8px;
-}
-
-.cycle-node p {
-  margin: 0;
-
-  color: #244f36;
-
-  font-size: 14px;
-  font-weight: 600;
-}
-
-
-/* POSISI CARD */
-
-.node-top {
-  top: 0;
-  left: 50%;
-
-  transform: translateX(-50%);
-}
-
-.node-right {
-  right: 0;
-  top: 50%;
-
-  transform: translateY(-50%);
-}
-
-.node-bottom {
-  bottom: 0;
-  left: 50%;
-
-  transform: translateX(-50%);
-}
-
-.node-left {
-  left: 0;
-  top: 50%;
-
-  transform: translateY(-50%);
-}
-
-
-/* TENGAH */
-
-.cycle-center {
-  position: absolute;
-
-  top: 50%;
-  left: 50%;
-
-  transform: translate(-50%, -50%);
-
-  width: 150px;
-  height: 150px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  text-align: center;
-
-  background: #176b3a;
-
-  color: white;
-
-  border-radius: 50%;
-
-  box-shadow:
-    0 12px 30px rgba(23, 107, 58, 0.20);
-
-  z-index: 3;
-}
-
-.cycle-center strong {
-  font-size: 17px;
-  letter-spacing: 1px;
-}
-
-.cycle-center span {
-  margin-top: 4px;
-
-  font-size: 10px;
-  opacity: .85;
 }
 /* ========================================
    SISTEM SIRKULAR BIOCYCLE
@@ -2130,7 +2005,6 @@ button {
 }
 
 @media (max-width: 600px) {
-
   .impact-hero {
     padding: 48px 22px;
     border-radius: 26px;
@@ -2143,7 +2017,6 @@ button {
   .impact-card {
     min-height: auto;
   }
-}
 
   .impact-system {
     padding: 28px 22px;
@@ -2152,6 +2025,7 @@ button {
   .impact-cycle {
     flex-direction: column;
   }
+}
 
   /* ========================================
    PANAH SISTEM BIOCYCLE
@@ -2389,6 +2263,812 @@ button {
 
   .impact-coming-info {
     grid-template-columns: 1fr;
+  }
+
+}
+/* ========================================
+   HALAMAN KONTAK
+======================================== */
+
+.contact-page {
+  margin-top: 36px;
+}
+
+.contact-hero {
+  padding: 70px 8%;
+
+  text-align: center;
+
+  border: 1px solid #d4e4d8;
+  border-radius: 36px;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(23,107,58,.07),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #edf6ef
+    );
+}
+
+.contact-hero h1 {
+  max-width: 900px;
+
+  margin: 10px auto 22px;
+
+  color: #123f29;
+
+  font-size: clamp(40px, 5vw, 62px);
+  line-height: 1.15;
+}
+
+.contact-hero > p:last-child {
+  max-width: 760px;
+
+  margin: 0 auto;
+
+  color: #55705e;
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+
+/* CHANNEL */
+
+.contact-channel-grid {
+  margin-top: 32px;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.contact-channel {
+  min-width: 0;
+  min-height: 260px;
+
+  padding: 28px;
+
+  display: flex;
+  flex-direction: column;
+
+  border-radius: 26px;
+
+  transition: .25s ease;
+}
+
+.contact-channel:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 12px 28px rgba(18,63,41,.08);
+}
+
+.contact-channel-icon {
+  width: 64px;
+  height: 64px;
+
+  margin-bottom: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+
+  font-size: 30px;
+}
+
+.contact-channel h2 {
+  margin-bottom: 10px;
+
+  color: #123f29;
+
+  font-size: 21px;
+}
+
+.contact-channel p {
+  margin-bottom: 20px;
+
+  color: #55705e;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.contact-channel span {
+  margin-top: auto;
+
+  color: #176b3a;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* WARNA CHANNEL */
+
+.contact-whatsapp {
+  background: #e3f5e8;
+}
+
+.contact-whatsapp .contact-channel-icon {
+  background: #c8e9d1;
+}
+
+.contact-instagram {
+  background: #f7eaf0;
+}
+
+.contact-instagram .contact-channel-icon {
+  background: #efd3df;
+}
+
+.contact-tiktok {
+  background: #edf1f3;
+}
+
+.contact-tiktok .contact-channel-icon {
+  background: #dce4e8;
+}
+
+.contact-email {
+  background: #fff3df;
+}
+
+.contact-email .contact-channel-icon {
+  background: #f5dfb9;
+}
+
+
+/* LOKASI + FORM */
+
+.contact-main-grid {
+  margin-top: 32px;
+
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+
+  gap: 24px;
+
+  align-items: stretch;
+}
+
+.contact-location,
+.contact-form-card {
+  padding: 38px;
+
+  border: 1px solid #d4e4d8;
+  border-radius: 28px;
+
+  background: #ffffff;
+}
+
+.contact-location > h2,
+.contact-form-card > h2 {
+  margin-bottom: 22px;
+
+  color: #123f29;
+
+  font-size: 30px;
+}
+
+.location-card {
+  padding: 20px;
+
+  display: flex;
+  gap: 16px;
+
+  border-radius: 20px;
+
+  background: #f2f8f3;
+}
+
+.location-card + .location-card {
+  margin-top: 14px;
+}
+
+.location-icon {
+  width: 48px;
+  height: 48px;
+
+  flex: 0 0 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+
+  background: #dceee1;
+}
+
+.location-card h3 {
+  margin-bottom: 6px;
+
+  color: #176b3a;
+
+  font-size: 15px;
+}
+
+.location-card p {
+  color: #55705e;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.contact-availability {
+  margin-top: 18px;
+  padding: 18px;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  border-radius: 18px;
+
+  background: #eaf5ed;
+}
+
+.contact-availability strong {
+  color: #176b3a;
+
+  font-size: 13px;
+}
+
+.contact-availability p {
+  margin-top: 3px;
+
+  color: #66806d;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+/* FORM */
+
+.contact-form-description {
+  margin-bottom: 24px;
+
+  color: #55705e;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 17px;
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 14px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.contact-field label {
+  color: #365844;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  width: 100%;
+
+  padding: 13px 15px;
+
+  border: 1px solid #c9ddce;
+  border-radius: 16px;
+
+  background: #fafcfa;
+
+  color: #173b25;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+
+  outline: none;
+}
+
+.contact-field textarea {
+  min-height: 145px;
+
+  resize: vertical;
+}
+
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  border-color: #176b3a;
+}
+
+.contact-submit {
+  align-self: flex-start;
+
+  border: none;
+
+  cursor: pointer;
+}
+
+.contact-form-status {
+  min-height: 20px;
+
+  color: #176b3a;
+
+  font-size: 12px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+  .contact-channel-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 800px) {
+
+  .contact-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .contact-hero {
+    padding: 48px 22px;
+  }
+
+  .contact-hero h1 {
+    font-size: 32px;
+  }
+
+  .contact-channel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-channel {
+    min-height: auto;
+  }
+
+  .contact-location,
+  .contact-form-card {
+    padding: 26px 22px;
+  }
+
+  .contact-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-submit {
+    width: 100%;
+
+    text-align: center;
+  }
+
+}
+/* ========================================
+   HALAMAN KERANJANG
+======================================== */
+
+.cart-page {
+  margin-top: 36px;
+}
+
+.cart-header {
+  padding: 60px 8%;
+  text-align: center;
+
+  border: 1px solid #d4e4d8;
+  border-radius: 34px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(23, 107, 58, 0.07),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #edf6ef
+    );
+}
+
+.cart-header h1 {
+  margin: 8px 0 16px;
+
+  color: #123f29;
+
+  font-size: clamp(36px, 5vw, 56px);
+}
+
+.cart-header > p:last-child {
+  max-width: 700px;
+  margin: 0 auto;
+
+  color: #55705e;
+
+  line-height: 1.8;
+}
+
+
+.cart-layout {
+  margin-top: 32px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, .7fr);
+
+  gap: 24px;
+
+  align-items: start;
+}
+
+
+.cart-items-card,
+.cart-summary {
+  border: 1px solid #d4e4d8;
+  border-radius: 28px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 25px rgba(18, 63, 41, 0.04);
+}
+
+
+.cart-items-card {
+  padding: 30px;
+}
+
+
+.cart-items-header {
+  margin-bottom: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.cart-items-header h2 {
+  color: #123f29;
+
+  font-size: 25px;
+}
+
+.cart-items-header span {
+  color: #66806d;
+
+  font-size: 12px;
+}
+
+
+.cart-items-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+
+/* ITEM PRODUK */
+
+.cart-item {
+  padding: 18px;
+
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr) auto;
+
+  gap: 18px;
+
+  align-items: center;
+
+  border: 1px solid #dce9df;
+  border-radius: 22px;
+
+  background: #f9fcfa;
+}
+
+
+.cart-item-image {
+  width: 95px;
+  height: 95px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background: #e8f4eb;
+
+  font-size: 40px;
+}
+
+
+.cart-item-info h3 {
+  margin-bottom: 5px;
+
+  color: #123f29;
+
+  font-size: 17px;
+}
+
+.cart-item-info p {
+  margin-bottom: 8px;
+
+  color: #66806d;
+
+  font-size: 12px;
+}
+
+.cart-item-price {
+  color: #176b3a;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+
+.cart-item-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  gap: 12px;
+}
+
+
+.cart-quantity {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.cart-quantity button {
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid #c9ddce;
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #176b3a;
+
+  font-size: 18px;
+}
+
+.cart-quantity span {
+  min-width: 25px;
+
+  text-align: center;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+.cart-remove {
+  border: none;
+
+  background: transparent;
+
+  color: #b14b4b;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* KOSONG */
+
+.cart-empty {
+  padding: 65px 20px;
+
+  text-align: center;
+}
+
+.cart-empty-icon {
+  margin-bottom: 18px;
+
+  font-size: 55px;
+}
+
+.cart-empty h3 {
+  margin-bottom: 8px;
+
+  color: #123f29;
+
+  font-size: 21px;
+}
+
+.cart-empty p {
+  margin-bottom: 24px;
+
+  color: #66806d;
+
+  font-size: 13px;
+}
+
+
+/* RINGKASAN */
+
+.cart-summary {
+  position: sticky;
+  top: 25px;
+
+  padding: 30px;
+}
+
+.cart-summary h2 {
+  margin-bottom: 26px;
+
+  color: #123f29;
+
+  font-size: 23px;
+}
+
+
+.cart-summary-row,
+.cart-summary-total {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.cart-summary-row {
+  margin-bottom: 15px;
+
+  color: #66806d;
+
+  font-size: 13px;
+}
+
+.cart-summary-row strong {
+  color: #365844;
+}
+
+
+.cart-summary-divider {
+  height: 1px;
+
+  margin: 22px 0;
+
+  background: #dce9df;
+}
+
+
+.cart-summary-total {
+  align-items: center;
+
+  color: #123f29;
+
+  font-size: 16px;
+}
+
+.cart-summary-total strong {
+  color: #176b3a;
+
+  font-size: 25px;
+}
+
+
+.cart-summary-note {
+  margin: 20px 0;
+
+  color: #718078;
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+.cart-checkout-button {
+  width: 100%;
+
+  text-align: center;
+}
+
+
+.cart-checkout-button.disabled {
+  pointer-events: none;
+
+  opacity: .45;
+}
+
+
+.cart-continue-shopping {
+  margin-top: 18px;
+
+  display: block;
+
+  color: #176b3a;
+
+  text-align: center;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-summary {
+    position: static;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .cart-header {
+    padding: 45px 22px;
+  }
+
+  .cart-items-card,
+  .cart-summary {
+    padding: 22px;
+  }
+
+  .cart-item {
+    grid-template-columns: 70px minmax(0, 1fr);
+
+    gap: 14px;
+  }
+
+  .cart-item-image {
+    width: 70px;
+    height: 70px;
+
+    font-size: 30px;
+  }
+
+  .cart-item-controls {
+    grid-column: 1 / -1;
+
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   }
 
 }
